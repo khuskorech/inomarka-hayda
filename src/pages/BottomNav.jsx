@@ -1,7 +1,7 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
 // LuHome -> LuHouse ga, LuStore -> LuShoppingBag ga almashtirildi
-import { LuHouse, LuShoppingBag, LuPlus, LuHeart } from "react-icons/lu";
+import { LuHouse, LuShoppingBag, LuPlus, LuHeart, LuCar } from "react-icons/lu";
 import { FaTelegramPlane } from "react-icons/fa";
 
 const BottomNav = () => {
@@ -35,18 +35,27 @@ const BottomNav = () => {
           }
         >
           <LuShoppingBag className="text-xl mb-0.5" />
-          <span className="text-[10px]">Bozor</span>
+          <span className="text-[10px]">All Cars</span>
         </NavLink>
 
-        {/* 3. Sotish (O'rtadagi katta tugma) */}
-        <div className="flex-1 flex justify-center items-center relative -top-4">
-          <NavLink
-            to="/sell"
-            className="w-13 h-13 bg-linear-to-tr from-[#FC3607] to-[#FC3607] rounded-full flex flex-col items-center justify-center text-white  hover:scale-105 active:scale-95 transition-all duration-200 border-3 border-slate-50"
-          >
-            <LuPlus className="text-2xl" />
-          </NavLink>
-        </div>
+        {/* 2. Bozor */}
+        <NavLink
+          to="/sell"
+          className={({ isActive }) =>
+            `flex flex-col items-center rounded-2xl justify-center flex-1 py-1 transition-all duration-200 ${
+              isActive
+                ? "text-[#FC3607] font-semibold"
+                : "text-slate-400 hover:text-slate-600"
+            }`
+          }
+        >
+          <img
+            src="https://i.ibb.co/4nB8X0P6/photo-1788431459911-0.webp"
+            alt=""
+            className=" h-[40px] rounded-[5px] p-[3px]  bg-white "
+          />
+          <span className="text-[10px] text-center"></span>
+        </NavLink>
 
         {/* 4. Likelar */}
         <NavLink

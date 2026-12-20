@@ -1,13 +1,19 @@
 import React from "react";
 import { Link, NavLink } from "react-router-dom";
-import { LuCar, LuPlus, LuGavel, LuCalculator } from "react-icons/lu";
+import {
+  LuCar,
+  LuPlus,
+  LuGavel,
+  LuCalculator,
+  LuShoppingBag,
+} from "react-icons/lu";
 import { LiaCalculatorSolid } from "react-icons/lia";
 
 const MenuBar = () => {
   return (
     <div className="w-full px-4 py-3">
       {/* 
-        grid-cols-2  -> Mobil qurilmalarda 2 tadan 2 qator uuu
+        grid-cols-2  -> Mobil qurilmalarda 2 tadan 2 qator
         md:grid-cols-4 -> Planshet va kompyuterda 1 qator
       */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -19,12 +25,12 @@ const MenuBar = () => {
           <div
             className={`w-12 h-12 rounded-full flex items-center justify-center mb-2.5 bg-slate-100 group-hover:scale-110 transition-transform duration-200`}
           >
-            <LuCar className={`text-2xl text-[#FC3607]`} />
+            <LuShoppingBag className={`text-2xl text-[#FC3607]`} />
           </div>
 
           {/* Sarlavha */}
           <span className="text-sm font-semibold leading-3 text-[#FC3607] text-center">
-            Sotib olish
+            All Cars
           </span>
         </NavLink>
         <NavLink
@@ -33,14 +39,18 @@ const MenuBar = () => {
         >
           {/* Ikonka orqa foni va o'zi */}
           <div
-            className={`w-12 h-12 rounded-full flex items-center justify-center mb-2.5 bg-emerald-50 group-hover:scale-110 transition-transform duration-200`}
+            className={`w-13 h-13 rounded-full flex items-center bg-white justify-center mb-2.5 p-[6px] group-hover:scale-110 transition-transform duration-200`}
           >
-            <LuPlus className={`text-2xl text-[#FC3607]`} />
+            <img
+              src="https://i.ibb.co/4nB8X0P6/photo-1788431459911-0.webp"
+              alt=""
+              className=""
+            />
           </div>
 
           {/* Sarlavha */}
           <span className="text-sm font-semibold leading-3 text-[#FC3607] text-center">
-            Tez sotish
+            AvtoTek Bozor
           </span>
         </NavLink>
         <NavLink
