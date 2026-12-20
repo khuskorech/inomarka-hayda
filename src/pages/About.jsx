@@ -6,7 +6,7 @@ import developer from "../assets/developer.jpg";
 const About = () => {
   return (
     <div>
-      {/* navbar */}
+      {/* navbar zor */}
       <div>
         <div className="flex justify-between items-center bg-white border-b border-slate-200 sticky top-0 z-40">
           <NavLink
