@@ -7,7 +7,7 @@ const MenuBar = () => {
   return (
     <div className="w-full px-4 py-3">
       {/* 
-        grid-cols-2  -> Mobil qurilmalarda 2 tadan 2 qator
+        grid-cols-2  -> Mobil qurilmalarda 2 tadan 2 qator uuu
         md:grid-cols-4 -> Planshet va kompyuterda 1 qator
       */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
