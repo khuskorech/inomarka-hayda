@@ -220,7 +220,7 @@ const CarDetailModal = ({ car, onClose }) => {
           transition={{ type: "spring", damping: 25, stiffness: 200 }}
         >
           <div className="w-full min-h-full flex flex-col relative pb-10">
-            <div className="relative w-full h-[36vh] bg-slate-900 shrink-0 overflow-hidden">
+            <div className="relative w-full h-[40vh] bg-slate-900 shrink-0 overflow-hidden">
               {images.length > 0 ? (
                 <motion.div
                   key={`main-img-${activeIndex}`}
