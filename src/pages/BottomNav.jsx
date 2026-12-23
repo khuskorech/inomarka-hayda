@@ -38,9 +38,9 @@ const BottomNav = () => {
           <span className="text-[10px]">All Cars</span>
         </NavLink>
 
-        {/* 2. Bozor */}
+        {/* 3. AvtoTek Bozor */}
         <NavLink
-          to="/sell"
+          to="/avtotek"
           className={({ isActive }) =>
             `flex flex-col items-center rounded-2xl justify-center flex-1 py-1 transition-all duration-200 ${
               isActive
@@ -51,7 +51,7 @@ const BottomNav = () => {
         >
           <img
             src="https://i.ibb.co/4nB8X0P6/photo-1788431459911-0.webp"
-            alt=""
+            alt="AvtoTek"
             className=" h-[40px] rounded-[5px] p-[3px]  bg-white "
           />
           <span className="text-[10px] text-center"></span>

@@ -34,7 +34,7 @@ const MenuBar = () => {
           </span>
         </NavLink>
         <NavLink
-          to="/sell"
+          to="/avtotek"
           className="flex  flex-col items-center justify-center p-3 bg-[#0f192b] rounded-2xl border-1 border-slate-400 shadow-sm hover:shadow-md active:scale-95 transition-all duration-200 group"
         >
           {/* Ikonka orqa foni va o'zi */}
@@ -43,7 +43,7 @@ const MenuBar = () => {
           >
             <img
               src="https://i.ibb.co/4nB8X0P6/photo-1788431459911-0.webp"
-              alt=""
+              alt="AvtoTek Bozor"
               className=""
             />
           </div>
@@ -86,11 +86,6 @@ const MenuBar = () => {
           <h1 className=" text-center text-[#FC3607] text-[13px] font-bold">
             Nasiya Savdo
           </h1>
-
-          {/* Sarlavha */}
-          {/* <span className="text-sm font-semibold leading-3 text-slate-800 text-center">
-            Avto Salon
-          </span> */}
         </NavLink>
       </div>
     </div>

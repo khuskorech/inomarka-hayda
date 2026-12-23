@@ -6,7 +6,7 @@ import CarCard from "./CarCard";
 import SearchModal from "./SearchModal";
 import FilterModal from "./FilterModal";
 import { LuRefreshCw } from "react-icons/lu";
-import { useCars } from "./UseCars";
+import { useSalonCars } from "./UseSalonCars";
 import BottomNav from "./BottomNav";
 
 function parseListingDate(car) {
@@ -61,22 +61,26 @@ function isTodayOrYesterday(car) {
 }
 
 const Home = () => {
-  const { cars, loading, refreshing, refresh } = useCars();
+  const { cars, loading, refreshing, refresh } = useSalonCars();
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
-  // 1. Faqat auksion bo'lmagan oddiy mashinalarni ajratish
-  const marketCars = cars.filter(
-    (car) => !car.isAuction && car.type !== "auction"
+  // 1. Faqat avto salon (auksion va nasiya bo'lmagan) mashinalarni ajratish
+  const salonCars = cars.filter(
+    (car) =>
+      !car.isAuction &&
+      car.type !== "auction" &&
+      !car.isInstallment &&
+      car.type !== "installment"
   );
 
-  // 2. Bugun va kecha joylangan mashinalarni filtrlash
-  const dailyCars = marketCars.filter((car) => isTodayOrYesterday(car));
+  // 2. Bugun va kecha joylangan salon mashinalarni filtrlash
+  const dailyCars = salonCars.filter((car) => isTodayOrYesterday(car));
 
-  // 3. Agar bugun va kechagi mashinalar bo'lsa shularni, yo'q bo'lsa barcha mashinalarni ko'rsatish
-  const displayCars = dailyCars.length > 0 ? dailyCars : marketCars;
+  // 3. Agar bugun va kechagi mashinalar bo'lsa shularni, yo'q bo'lsa barcha salon mashinalarini ko'rsatish
+  const displayCars = dailyCars.length > 0 ? dailyCars : salonCars;
 
   return (
     <div>
@@ -132,13 +136,13 @@ const Home = () => {
         onClose={() => setIsSearchOpen(false)}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
-        cars={marketCars}
+        cars={salonCars}
       />
 
       <FilterModal
         isOpen={isFilterOpen}
         onClose={() => setIsFilterOpen(false)}
-        cars={marketCars}
+        cars={salonCars}
       />
 
       {/* Pastki Navigatsiya Menyusi */}

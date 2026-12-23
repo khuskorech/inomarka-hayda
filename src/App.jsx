@@ -7,7 +7,7 @@ import "react-toastify/dist/ReactToastify.css";
 import Home from "./pages/Home";
 import BottomNav from "./pages/BottomNav";
 import About from "./pages/About";
-import SellCar from "./pages/SellCar";
+// import SellCar from "./pages/SellCar";
 import LikedProduct from "./pages/LikedProduct";
 import Bozor from "./pages/Bozor";
 import Admin from "./pages/Admin";
@@ -20,6 +20,7 @@ import AdminApproval from "./auction/admin/AdminApproval";
 import TelegramGuard from "./auction/components/TelegramGuard";
 
 import { trackTelegramUser } from "./trackUser";
+import AvtoTekPage from "./pages/AvtoTekPage";
 
 const App = () => {
   useEffect(() => {
@@ -35,7 +36,7 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
-        <Route path="/sell" element={<SellCar />} />
+        <Route path="/avtotek" element={<AvtoTekPage />} />
         <Route path="/bozor" element={<Bozor />} />
         <Route path="/nasiya" element={<InstallmentPage />} />{" "}
         {/* YANGI ROUTE */}

@@ -37,11 +37,11 @@ const Navbar = () => {
     <>
       <nav className="flex justify-between items-center px-3.5 py-2.5 bg-[#0f192b] border-b border-slate-200  top-0 z-40">
         {/* Logo */}
-        <div className="flex justify-center rounded-2xl bg-black px-[10px] items-center gap-1.25">
+        <div className="flex justify-center rounded-[5px] bg-black px-[5px] items-center gap-1.25">
           <Link to="/">
             <img
-              className="h-13 "
-              src={`https://i.ibb.co/Vc36C77h/photo-1789129198810-0.webp`}
+              className="h-10 "
+              src={`https://i.ibb.co/MkymPq1B/photo-1797763399422-0.jpg`}
               alt="Logo"
             />
           </Link>

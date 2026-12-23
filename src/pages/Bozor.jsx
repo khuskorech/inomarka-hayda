@@ -1,27 +1,28 @@
 import React, { useState } from "react";
-import Navbar from "../comps/Navbar";
 import SearchBar from "./SearchBar";
 import CarCard from "./CarCard";
 import SearchModal from "./SearchModal";
 import FilterModal from "./FilterModal";
 import { LuRefreshCw } from "react-icons/lu";
-import { useCars } from "./UseCars";
+import { useSalonCars } from "./UseSalonCars";
 import { NavLink } from "react-router-dom";
 import { IoIosArrowBack } from "react-icons/io";
 import BottomNav from "./BottomNav";
 
 const Bozor = () => {
-  const { cars, loading, refreshing, refresh } = useCars();
+  const { cars, loading, refreshing, refresh } = useSalonCars();
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Auksion bo'lmagan VA nomi hamda narxi mavjud bo'lgan to'g'ri e'lonlarni saralab olish
-  const marketCars = cars.filter(
+  // Faqat avto salon mashinalari (salon_cars kolleksiyasi)
+  const salonCars = cars.filter(
     (car) =>
       !car.isAuction &&
       car.type !== "auction" &&
+      !car.isInstallment &&
+      car.type !== "installment" &&
       car.name &&
       car.name.trim() !== "" &&
       (car.price > 0 || car.totalPrice > 0)
@@ -29,7 +30,6 @@ const Bozor = () => {
 
   return (
     <div>
-      {/* <Navbar /> */}
       <div className="flex w-full left-0 justify-between items-center border-b bg-[#0f192b] border-slate-200 sticky top-0 z-40">
         <NavLink
           to="/"
@@ -48,9 +48,9 @@ const Bozor = () => {
       <div className="px-3 mt-2 pb-20">
         <div className="flex items-center justify-between mb-2">
           <div>
-            <h2 className="text-lg font-bold text-white">Bozor</h2>
+            <h2 className="text-lg font-bold text-white">All Cars</h2>
             <p className="text-xs text-slate-400">
-              {marketCars.length} ta e'lon
+              {salonCars.length} ta e'lon
             </p>
           </div>
 
@@ -75,15 +75,15 @@ const Bozor = () => {
               />
             ))}
           </div>
-        ) : marketCars.length > 0 ? (
+        ) : salonCars.length > 0 ? (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
-            {marketCars.map((car) => (
-              <CarCard key={car.id || car.carId || Math.random()} car={car} />
+            {salonCars.map((car) => (
+              <CarCard key={car.id || car.carId} car={car} />
             ))}
           </div>
         ) : (
           <div className="text-center py-10 text-slate-400 text-sm">
-            E'lonlar mavjud emas.
+            Avto salon e'lonlari mavjud emas.
           </div>
         )}
       </div>
@@ -93,15 +93,15 @@ const Bozor = () => {
         onClose={() => setIsSearchOpen(false)}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
-        cars={marketCars}
+        cars={salonCars}
       />
 
       <FilterModal
         isOpen={isFilterOpen}
         onClose={() => setIsFilterOpen(false)}
-        cars={marketCars}
+        cars={salonCars}
       />
-      {/* Pastki Navigatsiya Menyusi */}
+
       <BottomNav />
     </div>
   );

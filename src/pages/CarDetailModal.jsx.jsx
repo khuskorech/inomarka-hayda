@@ -15,9 +15,23 @@ import {
 } from "react-icons/lu";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
 import { doc, updateDoc, increment } from "firebase/firestore";
-// Agar firebase faylingiz src/firebase.js bo'lsa, pastdagini "../firebase" ga o'zgartirasiz:
 import { db } from "../firebaseConfig";
 import PriceTag from "../comps/PriceTag";
+
+function resolveCollectionName(car) {
+  if (!car) return "cars";
+  if (car._collection) return car._collection;
+  if (car.collectionName) return car.collectionName;
+  if (
+    car._source === "salon" ||
+    car.isSalon === true ||
+    car.type === "salon" ||
+    car.type === "salon_car"
+  ) {
+    return "salon_cars";
+  }
+  return "cars";
+}
 
 const StatChip = ({ icon: Icon, label, value }) => {
   const hasValue = value && value !== "" && value !== "-";
@@ -160,23 +174,44 @@ const CarDetailModal = ({ car, onClose }) => {
 
   const initialViews = Number(car?.views || 0);
   const [viewsCount, setViewsCount] = useState(initialViews);
-  const hasIncremented = useRef(false);
+  const incrementedForIdRef = useRef(null);
+
+  useEffect(() => {
+    setActiveIndex(0);
+    setViewsCount(Number(car?.views || 0));
+  }, [car?.id, car?.views]);
 
   useEffect(() => {
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const incrementViewInFirebase = async () => {
-      if (car?.id && !hasIncremented.current) {
-        hasIncremented.current = true;
+      if (!car?.id) return;
+      const guardKey = `${resolveCollectionName(car)}:${car.id}`;
+      if (incrementedForIdRef.current === guardKey) return;
+      incrementedForIdRef.current = guardKey;
+
+      const primaryCollection = resolveCollectionName(car);
+      const fallbackCollection =
+        primaryCollection === "salon_cars" ? "cars" : "salon_cars";
+
+      try {
+        await updateDoc(doc(db, primaryCollection, car.id), {
+          views: increment(1),
+        });
+        setViewsCount((prev) => prev + 1);
+      } catch (primaryError) {
         try {
-          const carRef = doc(db, "cars", car.id);
-          await updateDoc(carRef, {
+          await updateDoc(doc(db, fallbackCollection, car.id), {
             views: increment(1),
           });
           setViewsCount((prev) => prev + 1);
-        } catch (error) {
-          console.error("Ko'rishlar sonini oshirishda xatolik:", error);
+        } catch (fallbackError) {
+          console.error(
+            "Ko'rishlar sonini oshirishda xatolik:",
+            primaryError,
+            fallbackError
+          );
         }
       }
     };
@@ -186,7 +221,14 @@ const CarDetailModal = ({ car, onClose }) => {
     return () => {
       document.body.style.overflow = originalOverflow;
     };
-  }, [car?.id]);
+  }, [
+    car?.id,
+    car?._collection,
+    car?.collectionName,
+    car?._source,
+    car?.isSalon,
+    car?.type,
+  ]);
 
   if (!car) return null;
 
@@ -199,7 +241,6 @@ const CarDetailModal = ({ car, onClose }) => {
 
   const handleDragEnd = (event, info) => {
     const threshold = 40;
-    // Agar foydalanuvchi faqat rasmni bosgan bo'lsa (surmagan bo'lsa), rasmni ochamiz
     if (Math.abs(info.offset.x) < 5 && Math.abs(info.offset.y) < 5) {
       setShowGallery(true);
       return;
