@@ -27,7 +27,7 @@ const InstallmentCard = ({ item, onClick }) => {
     >
       <div>
         {/* Rasm qismi */}
-        <div className="relative h-36 bg-slate-100 overflow-hidden">
+        <div className="relative h-36 bg-[#0f192b] overflow-hidden">
           {image ? (
             <img
               src={image}

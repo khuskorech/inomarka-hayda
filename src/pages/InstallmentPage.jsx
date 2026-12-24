@@ -71,7 +71,7 @@ const InstallmentPage = () => {
           {[1, 2, 3, 4].map((n) => (
             <div
               key={n}
-              className="bg-white rounded-2xl h-64 animate-pulse border border-slate-100 p-3"
+              className="bg-[#0f192b] rounded-2xl h-64 animate-pulse border border-slate-100 p-3"
             />
           ))}
         </div>

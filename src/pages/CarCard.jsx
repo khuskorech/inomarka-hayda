@@ -78,7 +78,7 @@ const CarCard = ({ car }) => {
             1. RASM QISMI
         ====================================================== */}
 
-        <div className="relative w-full h-45 bg-slate-100 overflow-hidden">
+        <div className="relative w-full h-45 bg-[#0f213c] overflow-hidden">
           {/* =================================================
               RASM BOR BO'LSA
           ================================================== */}
