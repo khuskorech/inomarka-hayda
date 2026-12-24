@@ -44,7 +44,7 @@ const StatChip = ({ icon: Icon, label, value }) => {
         </span>
       </div>
       <span
-        className={`text-sm font-bold truncate ${
+        className={`text-sm font-bold  ${
           hasValue ? "text-slate-300" : "text-slate-300 font-medium"
         }`}
       >
