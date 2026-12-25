@@ -40,7 +40,7 @@ const Navbar = () => {
         <div className="flex justify-center rounded-[5px] bg-black px-[5px] items-center gap-1.25">
           <Link to="/">
             <img
-              className="h-10 "
+              className="h-9 "
               src={`https://i.ibb.co/MkymPq1B/photo-1797763399422-0.jpg`}
               alt="Logo"
             />
